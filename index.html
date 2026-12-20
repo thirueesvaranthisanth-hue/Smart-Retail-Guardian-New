@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a"><meta name="description" content="Offline-ready smart retail shop management application">
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+  <title>Smart Retail Guardian</title>
+</head>
+<body>
+<button class="sidebar-scrim" id="sidebarScrim" aria-label="Close navigation"></button>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">SR</div><div><strong>Smart Retail</strong><small>GUARDIAN</small></div></div>
+    <div class="shop-label">SHOP MANAGEMENT</div>
+    <nav id="mainNav">
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span> Dashboard</button>
+      <button class="nav-item" data-page="sales"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/><path d="M2 3h2l2.4 11.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.4L22 8H5"/></svg></span> Sales & Billing</button>
+      <button class="nav-item" data-page="scanner"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M11 8v8M15 8v8M18 8v8"/></svg></span> Barcode Scanner</button>
+      <button class="nav-item" data-page="customers"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Customers & Credit</button>
+      <button class="nav-item" data-page="inventory"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/></svg></span> Products & Inventory</button>
+      <button class="nav-item" data-page="expiry"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span> Expiry Tracking</button>
+      <button class="nav-item" data-page="expenses"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="14.5" r="1"/></svg></span> Shop Expenses</button>
+      <button class="nav-item" data-page="insights" data-advanced-only><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/></svg></span> AI Business Insights</button>
+      <button class="nav-item" data-page="safety" data-advanced-only><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span> Shop Safety</button>
+      <button class="nav-item" data-page="notifications"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span> Notifications <i id="notificationCount" class="nav-count">0</i></button>
+      <button class="nav-item" data-page="reports"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M10 19V9M16 19V3M22 19H2"/></svg></span> Reports & Backup</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="offline-card"><span class="status-dot"></span><div><b id="connectionText">Checking connection</b><small>Works offline</small></div></div><small class="version">Smart Retail Guardian · Prototype 1.0</small></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button><div><div class="eyebrow" id="dateLabel">Shop overview</div><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><button class="lang-btn" id="languageToggle" type="button">தமிழ்</button><label class="mode-switch"><span id="modeLabel">Mode</span> <select id="modeSelect" aria-label="Application mode"><option value="simple">Simple Mode</option><option value="advanced">Advanced Mode</option></select></label><span class="sync-pill" id="syncStatus">● Local mode</span><button class="icon-btn" id="quickNotify" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button class="avatar" id="profileBtn" type="button" aria-label="Open owner profile" title="My profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></button></div></header>
+    <section class="page-content" id="pageContent"></section>
+    <footer>Smart Retail Guardian <span>·</span> Data is stored on this device. Please make backups regularly.</footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"><div class="modal-head"><h2 id="modalTitle">New details</h2><button class="icon-btn" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
